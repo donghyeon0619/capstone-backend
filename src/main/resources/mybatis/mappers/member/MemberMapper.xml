@@ -13,6 +13,13 @@
     <select id="selectMember" parameterType="com.esg.esgProject.member.Member" resultMap="memberResultMap">
         SELECT *
         FROM test
+        WHERE
+            <if test="memberId != null">
+                AND member_id = #{memberId}
+            </if>
+            <if test="money != null">
+                AND money = #{money}
+            </if>
     </select>
 
     <insert id="insertMember" parameterType="com.esg.esgProject.member.Member">
