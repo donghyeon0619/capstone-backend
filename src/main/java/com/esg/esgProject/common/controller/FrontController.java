@@ -1,4 +1,4 @@
-package com.esg.esgProject.firebase.controller;
+package com.esg.esgProject.common.controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
