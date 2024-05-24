@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.esg.esgProject.company.CompanyMapper">
+
+    <resultMap id="CompanyResultMap" type="com.esg.esgProject.company.Company">
+        <id property="companyId" column="company_id" />
+        <result property="companyName" column="company_name" />
+        <result property="managerName" column="manager_name" />
+        <result property="managerPhone" column="manager_phone" />
+        <result property="exportYn" column="export_yn" />
+        <result property="memberNum" column="member_num" />
+        <result property="netZeroPoint" column="net_zero_point" />
+        <result property="period" column="period" />
+        <result property="department" column="department" />
+        <result property="image" column="image" />
+    </resultMap>
+
+    <insert id="insertCompany" parameterType="com.esg.esgProject.company.Company" useGeneratedKeys="true" keyProperty="companyId">
+        INSERT INTO
+            company (company_name, manager_name, manager_phone, export_yn, department)
+        VALUES
+            (#{companyName}, #{managerName}, #{managerPhone}, #{exportYn}, #{department})
+    </insert>
+
+</mapper>

@@ -4,16 +4,11 @@ import lombok.*;
 
 import java.util.Date;
 
-@AllArgsConstructor
-@NoArgsConstructor
-@Getter
-@Builder
+@Data
 public class User {
-    private String id;
-    private String name;
-    private String email;
+   private Long userId;
+   private Long companyId;
+   private String firebaseUid;
+   private String email;
 
-    // firebase timestamp type
-    private Date create_dt;
-    private Date update_dt;
 }

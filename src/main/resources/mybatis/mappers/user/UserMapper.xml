@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.esg.esgProject.user.UserMapper">
+
+    <resultMap id="UserResultMap" type="com.esg.esgProject.user.User">
+        <id property="userId" column="user_id" />
+        <result property="companyId" column="company_id" />
+        <result property="firebaseUid" column="firebase_id" />
+        <result property="email" column="email" />
+    </resultMap>
+
+    <insert id="insertUser" parameterType="com.esg.esgProject.user.User" useGeneratedKeys="true" keyProperty="userId">
+        INSERT INTO `user`
+            (company_id, firebase_id, email)
+        VALUES
+            (#{companyId}, #{firebaseUid}, #{email})
+    </insert>
+
+    <select id="findByFirebaseUid" parameterType="String" resultMap="UserResultMap">
+        SELECT *
+        FROM user
+        WHERE firebase_id = #{firebaseUid}
+    </select>
+
+</mapper>
