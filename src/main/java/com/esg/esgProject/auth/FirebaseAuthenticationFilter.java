@@ -15,7 +15,7 @@ import java.io.IOException;
 
 @Component
 @RequiredArgsConstructor
-public class FirebaseAuthenticationFilter implements Filter {
+    public class FirebaseAuthenticationFilter implements Filter {
 
     private final ObjectMapper objectMapper;
 
@@ -26,15 +26,30 @@ public class FirebaseAuthenticationFilter implements Filter {
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
         HttpServletRequest httpRequest = (HttpServletRequest) request;
         HttpServletResponse httpResponse = (HttpServletResponse) response;
-        String token = httpRequest.getHeader("Authorization");
 
+        // Add CORS headers for preflight requests
+        httpResponse.setHeader("Access-Control-Allow-Origin", "http://localhost:8070");
+        httpResponse.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE");
+        httpResponse.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type");
+        httpResponse.setHeader("Access-Control-Allow-Credentials", "true");
+
+        if ("OPTIONS".equalsIgnoreCase(httpRequest.getMethod())) {
+            httpResponse.setStatus(HttpServletResponse.SC_OK);
+            return;
+        }
+
+        String token = httpRequest.getHeader("Authorization");
         if (token != null && token.startsWith("Bearer ")) {
             token = token.substring(7); // "Bearer " 접두사 제거
+            System.out.println("Received Firebase ID token: " + token);
+
             try {
                 FirebaseToken decodedToken = FirebaseAuth.getInstance().verifyIdToken(token);
                 httpRequest.setAttribute("firebaseUserId", decodedToken.getUid());
+                httpRequest.setAttribute("firebaseUserEmail", decodedToken.getEmail());
                 chain.doFilter(request, response);
             } catch (Exception e) {
+                System.err.println("Firebase token verification failed: " + e.getMessage());
                 writeErrorResponse(httpResponse, StatusCode.UNAUTHORIZED, "Invalid ID token");
             }
         } else {
@@ -55,5 +70,4 @@ public class FirebaseAuthenticationFilter implements Filter {
     @Override
     public void destroy() {
     }
-
 }

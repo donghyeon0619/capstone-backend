@@ -19,8 +19,12 @@ public class FirebaseConfig {
                     .setCredentials(GoogleCredentials.fromStream(serviceAccount))
                     .build();
             FirebaseApp.initializeApp(options);
+            System.out.println("Firebase has been initialized successfully.");
+
         } catch (Exception e){
             e.printStackTrace();
+            System.err.println("Firebase initialization failed: " + e.getMessage());
+
         }
     }
 }
