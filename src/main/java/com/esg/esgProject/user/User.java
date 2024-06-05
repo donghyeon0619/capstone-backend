@@ -2,8 +2,6 @@ package com.esg.esgProject.user;
 
 import lombok.*;
 
-import java.util.Date;
-
 @Data
 public class User {
    private Long userId;
