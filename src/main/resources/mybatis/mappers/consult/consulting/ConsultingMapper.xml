@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.esg.esgProject.consult.consulting.ConsultingMapper">
+
+    <resultMap id="ConsultingResultMap" type="com.esg.esgProject.consult.consulting.Consulting">
+        <id property="consultantId" column="consultant_id" />
+        <result property="consultDate" column="consult_date" />
+        <result property="time1Start" column="time1_start" />
+        <result property="time1End" column="time1_end" />
+        <result property="time2Start" column="time2_start"/>
+        <result property="time2End" column="time2_end"/>
+        <result property="consultType" column="consult_type"/>
+    </resultMap>
+
+
+    <insert id="insertConsulting">
+        INSERT INTO consulting (consultant_id, consult_date, time1_start, time1_end, time2_start, time2_end, consult_type)
+        VALUES (#{consultantId}, #{consultDate}, #{time1Start}, #{time1End}, #{time2Start}, #{time2End}, #{consultType})
+    </insert>
+
+    <select id="getConsultingsByConsultantId" resultMap="ConsultingResultMap">
+        SELECT a.*,
+               c.company_name,
+               c.department,
+               c.manager_name,
+               c.manager_phone,
+               c.image
+        FROM consulting a
+        join consultant b on a.consultant_id = b.consultant_id
+        join company c on b.company_id = c.company_id
+        WHERE a.consultant_id = #{consultantId}
+    </select>
+
+
+</mapper>

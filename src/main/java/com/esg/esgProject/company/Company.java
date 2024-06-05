@@ -17,7 +17,8 @@ public class Company {
     private Integer exportYn;
     private Integer memberNum;
     private Integer netZeroPoint;
-    private LocalDateTime period;
+    //LocalDateTime 오류로 수정 -> String
+    private String period;
     private String department;
     private String image;
     private List<Subject> subjects;

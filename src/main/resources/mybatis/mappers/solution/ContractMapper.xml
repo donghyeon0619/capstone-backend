@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.esg.esgProject.solution.ContractMapper">
+
+    <resultMap id="CompanyResultMap" type="com.esg.esgProject.company.Company">
+        <id column="company_id" property="companyId"/>
+        <result property="companyName" column="company_name"/>
+        <result property="managerName" column="manager_name"/>
+        <result property="managerPhone" column="manager_phone"/>
+        <result property="exportYn" column="export_yn"/>
+        <result property="memberNum" column="member_num"/>
+        <result property="netZeroPoint" column="net_zero_point"/>
+        <result property="period" column="period"/>
+        <result property="department" column="department"/>
+        <result property="image" column="image"/>
+    </resultMap>
+
+    <resultMap id="ContractResultMap" type="com.esg.esgProject.solution.Contract">
+        <id property="contractId" column="contract_id"/>
+        <result property="companyId" column="company_id"/>
+        <result property="paidYn" column="paid_yn" />
+        <association property="company" javaType="com.esg.esgProject.company.Company" resultMap="CompanyResultMap"/>
+    </resultMap>
+
+<!--    com.period AS period 문제 해결...-->
+    <select id="selectContractByPaidYn" resultMap="ContractResultMap">
+        SELECT c.contract_id, c.company_id, c.paid_yn,
+               com.company_id AS company_id, com.company_name AS company_name, com.department AS department,
+               com.member_num AS member_num, com.net_zero_point AS net_zero_point, com.period AS period,
+               com.image AS image
+        FROM contract c JOIN company com ON c.company_id = com.company_id
+        WHERE c.paid_yn = #{paidYn}
+    </select>
+
+</mapper>

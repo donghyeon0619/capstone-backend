@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.esg.esgProject.consult.consultant.ConsultantMapper">
+
+    <resultMap id="ConsultantResultMap" type="com.esg.esgProject.consult.consultant.Consultant">
+        <id property="consultantId" column="consultant_id"/>
+        <result property="companyId" column="company_id"/>
+        <result property="reference" column="reference"/>
+        <result property="consultingRequest" column="consulting_request"/>
+
+        <association property="company" javaType="com.esg.esgProject.company.Company">
+            <id property="companyId" column="company_id"/>
+            <result property="companyName" column="company_name"/>
+            <result property="managerName" column="manager_name"/>
+            <result property="managerPhone" column="manager_phone"/>
+            <result property="image" column="image"/>
+        </association>
+
+        <association property="subject" javaType="com.esg.esgProject.subject.Subject">
+            <id property="subjectId" column="subject_id"/>
+            <result property="subjectName" column="subject_name"/>
+        </association>
+    </resultMap>
+
+
+    <select id="findConsultantBySubjectName" resultMap="ConsultantResultMap">
+        SELECT
+                c.consultant_id AS consultantId, c.company_id AS companyId, c.reference, c.consulting_request,
+                comp.company_id AS company_id, comp.company_name, comp.manager_name, comp.manager_phone, comp.image,
+                sub.subject_id AS subjectId, sub.subject_name
+        FROM consultant c
+        JOIN company comp ON c.company_id = comp.company_id
+        JOIN subject sub ON comp.company_id = sub.company_id
+        WHERE sub.subject_name = #{subjectName}
+        ORDER BY c.consultant_id DESC
+        LIMIT 5;
+    </select>
+
+    <select id="getConsultantById" resultType="com.esg.esgProject.consult.consultant.Consultant">
+        SELECT * FROM consultant WHERE consultant_id = #{consultantId}
+    </select>
+
+</mapper>
