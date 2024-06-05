@@ -35,6 +35,9 @@ out/
 
 ### VS Code ###
 .vscode/
+<<<<<<< HEAD
 
 ### AWS RDS 엔드포인트 ###
 /src/main/resources/application.properties
+=======
+>>>>>>> 3eba1463feae6fa0aea837cc7c666c9775586acd
