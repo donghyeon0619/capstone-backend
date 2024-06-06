@@ -9,6 +9,8 @@ import jakarta.servlet.*;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
@@ -18,6 +20,7 @@ import java.io.IOException;
     public class FirebaseAuthenticationFilter implements Filter {
 
     private final ObjectMapper objectMapper;
+    private final Logger logger = LoggerFactory.getLogger(FirebaseAuthenticationFilter.class);
 
     @Override
     public void init(FilterConfig filterConfig) throws ServletException {}
@@ -27,21 +30,10 @@ import java.io.IOException;
         HttpServletRequest httpRequest = (HttpServletRequest) request;
         HttpServletResponse httpResponse = (HttpServletResponse) response;
 
-        // Add CORS headers for preflight requests
-        httpResponse.setHeader("Access-Control-Allow-Origin", "http://localhost:8070");
-        httpResponse.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE");
-        httpResponse.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type");
-        httpResponse.setHeader("Access-Control-Allow-Credentials", "true");
-
-        if ("OPTIONS".equalsIgnoreCase(httpRequest.getMethod())) {
-            httpResponse.setStatus(HttpServletResponse.SC_OK);
-            return;
-        }
-
         String token = httpRequest.getHeader("Authorization");
         if (token != null && token.startsWith("Bearer ")) {
             token = token.substring(7); // "Bearer " 접두사 제거
-            System.out.println("Received Firebase ID token: " + token);
+            logger.info("Received Firebase ID token: {}", token);
 
             try {
                 FirebaseToken decodedToken = FirebaseAuth.getInstance().verifyIdToken(token);
@@ -49,7 +41,7 @@ import java.io.IOException;
                 httpRequest.setAttribute("firebaseUserEmail", decodedToken.getEmail());
                 chain.doFilter(request, response);
             } catch (Exception e) {
-                System.err.println("Firebase token verification failed: " + e.getMessage());
+                logger.error("Firebase token verification failed: {}", e.getMessage());
                 writeErrorResponse(httpResponse, StatusCode.UNAUTHORIZED, "Invalid ID token");
             }
         } else {
