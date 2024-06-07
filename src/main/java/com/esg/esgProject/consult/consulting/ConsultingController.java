@@ -14,7 +14,7 @@ public class ConsultingController {
     @Autowired
     private ConsultingService consultingService;
 
-    //Consulting 요청 생성
+    //Consulting 요청하기
     @PostMapping("/create")
     public ResponseEntity<String> createConsulting(@RequestParam Long consultantId, @RequestBody Consulting consulting) throws SQLException {
         consultingService.createConsulting(consultantId, consulting);
