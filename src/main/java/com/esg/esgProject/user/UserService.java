@@ -34,7 +34,7 @@ public class UserService{
         //  MyBatis에서 알아서 company객체에 알아서 CompanyId를 설정해줌
         Long companyId =company.getCompanyId();
         user.setCompanyId(companyId);
-        user.setCompanyId(company.getCompanyId());
+
         for (Subject subject : subjects) {
             subject.setCompanyId(companyId);
             subjectMapper.insertSubject(subject);

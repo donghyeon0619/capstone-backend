@@ -4,15 +4,13 @@ package com.esg.esgProject.user;
 import com.esg.esgProject.common.ResponseObject;
 import com.esg.esgProject.common.StatusCode;
 import com.esg.esgProject.company.Company;
+import com.esg.esgProject.company.CompanyDTO;
 import com.esg.esgProject.subject.Subject;
 import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -20,6 +18,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/user")
+@CrossOrigin(origins = "http://localhost:8070")
 public class UserController {
 
     private final Logger logger= LoggerFactory.getLogger(UserController.class);
@@ -29,37 +28,36 @@ public class UserController {
 
     @PostMapping("/signUp")
     public ResponseObject<String> signUpUser(
-            @RequestParam(value = "companyName") String companyName,
-            @RequestParam(value = "managerName") String managerName,
-            @RequestParam(value = "managerPhone") String managerPhone,
-            @RequestParam(value = "department") String department,
-            @RequestParam(value = "subjects") List<String> subjects,
-            @RequestParam(value = "isExport") Integer isExport,
+            @RequestBody CompanyDTO companyDTO,
             HttpServletRequest request) throws Throwable{
 
         ResponseObject<String> ret = new ResponseObject<>();
         String firebaseUid = (String)request.getAttribute("firebaseUserId");
-        String email = (String) request.getAttribute("email");
+        String email = (String) request.getAttribute("firebaseUserEmail");
 
-        //사용자 정보 저잦ㅇ
+        //  사용자 정보 저장
         User user = new User();
-        user.setFirebaseUid(firebaseUid);
-        user.setEmail(email);
+        if(firebaseUid != null) user.setFirebaseUid(firebaseUid);
+        if(email != null) user.setEmail(email);
 
-        //회사 정보 저장
+        // 회사 정보 저장
         Company company = new Company();
-        company.setCompanyName(companyName);
-        company.setManagerName(managerName);
-        company.setManagerPhone(managerPhone);
-        company.setDepartment(department);
-        company.setExportYn(isExport);
+        if (companyDTO != null) {
+            company.setCompanyName(companyDTO.getCompanyName());
+            company.setManagerName(companyDTO.getManagerName());
+            company.setManagerPhone(companyDTO.getManagerPhone());
+            company.setDepartment(companyDTO.getDepartment());
+            company.setExportYn(companyDTO.getIsExport());
+        }
 
-        //사업 분야 정보 저장
+        //  사업 분야 정보 저장
         List<Subject> subjectList = new ArrayList<>();
-        for (String subjectName : subjects) {
-            Subject subject = new Subject();
-            subject.setSubjectName(subjectName);
-            subjectList.add(subject);
+        if (companyDTO != null && companyDTO.getSubjects() != null) {
+            for (String subjectName : companyDTO.getSubjects()) {
+                Subject subject = new Subject();
+                subject.setSubjectName(subjectName);
+                subjectList.add(subject);
+            }
         }
 
         try {
@@ -67,11 +65,14 @@ public class UserController {
             ret.setReturnCode(StatusCode.OK);
             ret.setData("회원 가입 완료");
         } catch (Exception e){
+            logger.error("ERROR_SERVICE(registerError)", e);
             ret.setReturnCode(StatusCode.ERROR_SERVICE);
             ret.setData("회원 가입 실패");
         }
 
-       return ret;
+
+        logger.info("ResponseObject: {}", ret); // 응답 데이터를 로그로 출력
+        return ret;
     }
 
 }
