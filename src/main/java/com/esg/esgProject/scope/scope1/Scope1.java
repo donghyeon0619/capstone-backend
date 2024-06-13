@@ -9,8 +9,7 @@ public class Scope1 {
     private Long companyId;
     private Long categoryId;
     private String source;
-
     private String fuel;
-
     private DateTime regDate;
+    private double emissions;
 }

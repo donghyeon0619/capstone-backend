@@ -17,7 +17,7 @@ public class Company {
     private Integer exportYn;
     private Integer memberNum;
     private Integer netZeroPoint;
-    private LocalDateTime period;
+    private String period;
     private String department;
     private String image;
     private List<Subject> subjects;

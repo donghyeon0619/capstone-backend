@@ -20,7 +20,7 @@ import java.io.IOException;
     public class FirebaseAuthenticationFilter implements Filter {
 
     private final ObjectMapper objectMapper;
-    private final Logger logger = LoggerFactory.getLogger(FirebaseAuthenticationFilter.class);
+    private static final Logger logger = LoggerFactory.getLogger(FirebaseAuthenticationFilter.class);
 
     @Override
     public void init(FilterConfig filterConfig) throws ServletException {}
