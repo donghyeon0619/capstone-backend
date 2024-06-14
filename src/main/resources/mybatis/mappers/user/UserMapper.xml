@@ -26,7 +26,7 @@
     </select>
 
     <select id="findCompanyIdByFirebaseUid" parameterType="string" resultType="long">
-        SELECT company_id FROM user WHERE firebaseUid = #{firebaseUid}
+        SELECT company_id FROM user WHERE firebase_id = #{firebaseUid}
     </select>
 
 </mapper>

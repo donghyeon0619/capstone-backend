@@ -24,10 +24,10 @@
         SUM(CASE WHEN EXTRACT(MONTH FROM s.reg_date) = 11 THEN s.emissions ELSE 0 END) AS nov,
         SUM(CASE WHEN EXTRACT(MONTH FROM s.reg_date) = 12 THEN s.emissions ELSE 0 END) AS dec
         FROM scope1 s
-        JOIN category c ON s.categoryId = c.categoryId
-        WHERE s.companyId = #{companyId}
+        JOIN category c ON s.category_id = c.category_id
+        WHERE s.company_id = #{companyId}
         <if test='scope1Option != null'>
-            AND c.categoryName = #{scope1Option}
+            AND c.category_name = #{scope1Option}
         </if>
         GROUP BY s.source, s.fuel, EXTRACT(YEAR FROM s.reg_date)
     </select>
