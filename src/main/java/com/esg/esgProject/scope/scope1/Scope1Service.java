@@ -18,11 +18,11 @@ public class Scope1Service {
     @Autowired
     private UserService userService;
 
-    public List<Scope1EmissionsDTO> getEmissionsBySourceFuelYear(String firebaseUid, String sourceType) throws SQLException {
+    public List<Scope1EmissionsDTO> getEmissionsBySourceFuelYear(String firebaseUid, String scope1Option) throws SQLException {
         Long companyId = userService.getCompanyIdByFirebaseUid(firebaseUid);
         Map<String, Object> params = new HashMap<>();
         params.put("companyId", companyId);
-        params.put("sourceType", sourceType);
+        params.put("scope1Option", scope1Option);
         return scope1Mapper.findEmissoionsBySourceFuelYear(params);
     }
 

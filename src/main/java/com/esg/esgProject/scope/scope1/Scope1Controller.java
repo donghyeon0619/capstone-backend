@@ -24,14 +24,14 @@ public class Scope1Controller {
 
     @GetMapping("/records")
     public ResponseObject<List<Scope1EmissionsDTO>> getEmissionsBySourceFuelYear(
-            @RequestParam(value = "sourceType", required = false) String sourceType,
+            @RequestParam(value = "scope1Option", required = false) String scope1Option,
             HttpServletRequest request){
 
         ResponseObject<List<Scope1EmissionsDTO>> ret = new ResponseObject<>();
         String firebaseUid = (String)request.getAttribute("firebaseUserId");
 
         try {
-            List<Scope1EmissionsDTO> scope1Records = scope1Service.getEmissionsBySourceFuelYear(firebaseUid, sourceType);
+            List<Scope1EmissionsDTO> scope1Records = scope1Service.getEmissionsBySourceFuelYear(firebaseUid, scope1Option);
             ret.setReturnCode(StatusCode.OK);
             ret.setData(scope1Records);
         } catch (Exception e) {
