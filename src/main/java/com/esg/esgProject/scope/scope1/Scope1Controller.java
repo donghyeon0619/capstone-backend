@@ -2,6 +2,7 @@ package com.esg.esgProject.scope.scope1;
 
 import com.esg.esgProject.common.ResponseObject;
 import com.esg.esgProject.common.StatusCode;
+import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,19 +22,27 @@ public class Scope1Controller {
     @Autowired
     private Scope1Service scope1Service;
 
-    @GetMapping("/category")
-    public ResponseObject<List<Scope1>> getScope1ByCategoryId(@RequestParam(value = "categoryId") Long categoryId) {
-        ResponseObject<List<Scope1>> ret = new ResponseObject<>();
+    @GetMapping("/records")
+    public ResponseObject<List<Scope1EmissionsDTO>> getEmissionsBySourceFuelYear(
+            @RequestParam(value = "scope1Option", required = false) String scope1Option,
+            HttpServletRequest request){
+
+        ResponseObject<List<Scope1EmissionsDTO>> ret = new ResponseObject<>();
+        String firebaseUid = (String)request.getAttribute("firebaseUserId");
+
         try {
-            List<Scope1> scope1List = scope1Service.getScope1ByCategoryId(categoryId);
+            List<Scope1EmissionsDTO> scope1Records = scope1Service.getEmissionsBySourceFuelYear(firebaseUid, scope1Option);
             ret.setReturnCode(StatusCode.OK);
-            ret.setData(scope1List);
+            ret.setData(scope1Records);
         } catch (Exception e) {
-            logger.error("ERROR_SERVICE(getScope1ByCategoryIdError)", e);
             ret.setReturnCode(StatusCode.ERROR_SERVICE);
             ret.setData(null);
         }
+
         return ret;
+
     }
+
+
 
 }

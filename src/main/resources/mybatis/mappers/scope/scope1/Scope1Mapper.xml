@@ -9,4 +9,28 @@
         SELECT * FROM scope1 WHERE categoryId = #{categoryId}
     </select>
 
+    <select id="findEmissoionsBySourceFuelYear" parameterType="map" resultType="com.esg.esgProject.scope.scope1.Scope1EmissionsDTO">
+        SELECT s.source, s.fuel, EXTRACT(YEAR FROM s.reg_date) AS year,
+        SUM(CASE WHEN EXTRACT(MONTH FROM s.reg_date) = 1 THEN s.emissions ELSE 0 END) AS jan,
+        SUM(CASE WHEN EXTRACT(MONTH FROM s.reg_date) = 2 THEN s.emissions ELSE 0 END) AS feb,
+        SUM(CASE WHEN EXTRACT(MONTH FROM s.reg_date) = 3 THEN s.emissions ELSE 0 END) AS mar,
+        SUM(CASE WHEN EXTRACT(MONTH FROM s.reg_date) = 4 THEN s.emissions ELSE 0 END) AS apr,
+        SUM(CASE WHEN EXTRACT(MONTH FROM s.reg_date) = 5 THEN s.emissions ELSE 0 END) AS may,
+        SUM(CASE WHEN EXTRACT(MONTH FROM s.reg_date) = 6 THEN s.emissions ELSE 0 END) AS jun,
+        SUM(CASE WHEN EXTRACT(MONTH FROM s.reg_date) = 7 THEN s.emissions ELSE 0 END) AS jul,
+        SUM(CASE WHEN EXTRACT(MONTH FROM s.reg_date) = 8 THEN s.emissions ELSE 0 END) AS aug,
+        SUM(CASE WHEN EXTRACT(MONTH FROM s.reg_date) = 9 THEN s.emissions ELSE 0 END) AS sep,
+        SUM(CASE WHEN EXTRACT(MONTH FROM s.reg_date) = 10 THEN s.emissions ELSE 0 END) AS oct,
+        SUM(CASE WHEN EXTRACT(MONTH FROM s.reg_date) = 11 THEN s.emissions ELSE 0 END) AS nov,
+        SUM(CASE WHEN EXTRACT(MONTH FROM s.reg_date) = 12 THEN s.emissions ELSE 0 END) AS dec
+        FROM scope1 s
+        JOIN category c ON s.category_id = c.category_id
+        WHERE s.company_id = #{companyId}
+        <if test='scope1Option != null'>
+            AND c.category_name = #{scope1Option}
+        </if>
+        GROUP BY s.source, s.fuel, EXTRACT(YEAR FROM s.reg_date)
+    </select>
+
+
 </mapper>

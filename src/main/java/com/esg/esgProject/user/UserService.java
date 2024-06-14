@@ -49,4 +49,8 @@ public class UserService{
         return userMapper.findByFirebaseUid(firebaseUid);
     };
 
+    public Long getCompanyIdByFirebaseUid(String firebaseUid) throws SQLException{
+        return userMapper.findCompanyIdByFirebaseUid(firebaseUid);
+    }
+
 }
