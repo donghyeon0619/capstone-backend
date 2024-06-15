@@ -18,7 +18,7 @@
         SUM(CASE WHEN EXTRACT(MONTH FROM s.reg_date) = 9 THEN s.emissions ELSE 0 END) AS sep,
         SUM(CASE WHEN EXTRACT(MONTH FROM s.reg_date) = 10 THEN s.emissions ELSE 0 END) AS oct,
         SUM(CASE WHEN EXTRACT(MONTH FROM s.reg_date) = 11 THEN s.emissions ELSE 0 END) AS nov,
-        SUM(CASE WHEN EXTRACT(MONTH FROM s.reg_date) = 12 THEN s.emissions ELSE 0 END) AS dec
+        SUM(CASE WHEN EXTRACT(MONTH FROM s.reg_date) = 12 THEN s.emissions ELSE 0 END) AS `dec`
         FROM scope2 s
         JOIN category c ON s.category_id = c.category_id
         WHERE s.company_id = #{companyId}
