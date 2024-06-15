@@ -8,7 +8,9 @@ import org.springframework.stereotype.Service;
 import java.sql.SQLException;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class ConsultingService {
@@ -42,5 +44,17 @@ public class ConsultingService {
     //ConsultantId별로 Consulting 요청 GET
     public List<Consulting> getConsultingsByConsultantId(Long consultantId) {
         return consultingMapper.getConsultingsByConsultantId(consultantId);
+    }
+
+    // CompanyId별로 Consulting 개수 GET
+    public Map<Long, Integer> getConsultingCount(Long consultantId) {
+        List<Map<String, Object>> result = consultingMapper.getConsultingCount(consultantId);
+        Map<Long, Integer> countMap = new HashMap<>();
+        for (Map<String, Object> entry : result) {
+            Long companyId = Long.parseLong(entry.get("company_id").toString());
+            Integer count = Integer.parseInt(entry.get("consulting_count").toString());
+            countMap.put(companyId, count);
+        }
+        return countMap;
     }
 }

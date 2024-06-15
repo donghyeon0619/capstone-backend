@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.esg.esgProject.dashboard.DashboardMapper">
+    <resultMap id="DashboardResultMap" type="com.esg.esgProject.dashboard.DashboardDTO">
+        <id property="transactionId" column="transaction_id"/>
+        <result property="description" column="description"/>
+        <result property="type" column="type"/>
+        <result property="creationAt" column="creation_at"/>
+        <result property="amount" column="amount"/>
+        <result property="detailData" column="detail_data"/>
+    </resultMap>
+
+    <select id="getDashboardData" resultMap="DashboardResultMap">
+        SELECT
+            d.transaction_id,
+            d.description,
+            d.type,
+            d.creation_at,
+            d.amount,
+            d.detail_data
+        FROM dashboard d
+        WHERE d.company_id = #{companyId}
+    </select>
+
+    <select id="getEmissionsByCompanyId" resultMap="DashboardResultMap">
+        SELECT
+            d.transaction_id,
+            d.description,
+            d.type,
+            d.creation_at,
+            d.amount,
+            d.detail_data
+        FROM dashboard d
+        WHERE d.company_id = #{companyId}
+          AND d.amount > 0
+    </select>
+
+    <select id="getReducesByCompanyId" resultMap="DashboardResultMap">
+        SELECT
+            d.transaction_id,
+            d.description,
+            d.type,
+            d.creation_at,
+            d.amount,
+            d.detail_data
+        FROM dashboard d
+        WHERE d.company_id = #{companyId}
+          AND d.amount like '-%'
+    </select>
+
+    <select id="findScope1ByCompanyId" resultType="com.esg.esgProject.scope.scope1.Scope1">
+        SELECT scope1_id AS scope1Id,
+               company_id AS companyId,
+               category_id AS categoryId,
+               source,
+               fuel,
+               reg_date AS regDate,
+               emissions
+        FROM scope1
+        WHERE company_id = #{companyId}
+    </select>
+
+    <select id="findScope2ByCompanyId" resultType="com.esg.esgProject.scope.scope2.Scope2">
+        SELECT scope2_id AS scope2Id,
+               company_id AS companyId,
+               category_id AS categoryId,
+               source,
+               tariff,
+               contracted_power AS contractedPower,
+               reg_data AS regData,
+               emissions
+        FROM scope2
+        WHERE company_id = #{companyId}
+    </select>
+
+    <select id="calculateTotalScope1Emissions" resultType="java.math.BigDecimal">
+        SELECT ROUND(SUM(
+                             CASE
+                                 WHEN fuel = '휘발유' THEN emissions * 2.31
+                                 WHEN fuel = '경유' THEN emissions * 2.68
+                                 ELSE 0
+                                 END
+                     ), 1)
+        FROM scope1
+        WHERE company_id = #{companyId}
+    </select>
+
+    <select id="calculateTotalScope2Emissions" resultType="java.math.BigDecimal">
+        SELECT ROUND(SUM(emissions * 0.5), 1)
+        FROM scope2
+        WHERE company_id = #{companyId}
+    </select>
+
+    <select id="calculateScope1Reduction" resultType="java.math.BigDecimal">
+        SELECT ROUND(#{baselineEmissions} - #{currentEmissions}, 1) AS reduction
+    </select>
+
+    <select id="calculateScope2Reduction" resultType="java.math.BigDecimal">
+        SELECT ROUND(#{baselineEmissions} - #{currentEmissions}, 1) AS reduction
+    </select>
+
+    <select id="getScope1EmissionsByYear" resultType="java.math.BigDecimal">
+        SELECT ROUND(SUM(emissions), 1)
+        FROM scope1
+        WHERE company_id = #{companyId}
+          AND EXTRACT(YEAR FROM reg_date) = #{year}
+    </select>
+
+    <select id="getScope2EmissionsByYear" resultType="java.math.BigDecimal">
+        SELECT ROUND(SUM(emissions), 1)
+        FROM scope2
+        WHERE company_id = #{companyId}
+          AND EXTRACT(YEAR FROM reg_data) = #{year}
+    </select>
+
+    <select id="getMonthlyEmissions" resultType="com.esg.esgProject.dashboard.MonthlyEmissionsDTO">
+        SELECT
+            EXTRACT(YEAR FROM reg_date) AS year,
+            ROUND(SUM(CASE WHEN EXTRACT(MONTH FROM reg_date) = 1 THEN emissions ELSE 0 END), 1) AS jan,
+            ROUND(SUM(CASE WHEN EXTRACT(MONTH FROM reg_date) = 2 THEN emissions ELSE 0 END), 1) AS feb,
+            ROUND(SUM(CASE WHEN EXTRACT(MONTH FROM reg_date) = 3 THEN emissions ELSE 0 END), 1) AS mar,
+            ROUND(SUM(CASE WHEN EXTRACT(MONTH FROM reg_date) = 4 THEN emissions ELSE 0 END), 1) AS apr,
+            ROUND(SUM(CASE WHEN EXTRACT(MONTH FROM reg_date) = 5 THEN emissions ELSE 0 END), 1) AS may,
+            ROUND(SUM(CASE WHEN EXTRACT(MONTH FROM reg_date) = 6 THEN emissions ELSE 0 END), 1) AS jun,
+            ROUND(SUM(CASE WHEN EXTRACT(MONTH FROM reg_date) = 7 THEN emissions ELSE 0 END), 1) AS jul,
+            ROUND(SUM(CASE WHEN EXTRACT(MONTH FROM reg_date) = 8 THEN emissions ELSE 0 END), 1) AS aug,
+            ROUND(SUM(CASE WHEN EXTRACT(MONTH FROM reg_date) = 9 THEN emissions ELSE 0 END), 1) AS sep,
+            ROUND(SUM(CASE WHEN EXTRACT(MONTH FROM reg_date) = 10 THEN emissions ELSE 0 END), 1) AS oct,
+            ROUND(SUM(CASE WHEN EXTRACT(MONTH FROM reg_date) = 11 THEN emissions ELSE 0 END), 1) AS nov,
+            ROUND(SUM(CASE WHEN EXTRACT(MONTH FROM reg_date) = 12 THEN emissions ELSE 0 END), 1) AS decm
+        FROM (
+                 SELECT reg_date, emissions FROM scope1 WHERE company_id = #{companyId}
+                 UNION ALL
+                 SELECT reg_data AS reg_date, emissions FROM scope2 WHERE company_id = #{companyId}
+             ) AS combined
+        GROUP BY EXTRACT(YEAR FROM reg_date)
+    </select>
+</mapper>

@@ -13,6 +13,8 @@ import java.util.Date;
 public class Consulting {
     private Long consultingID;
     private Long consultantId;
+
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
     private Date consultDate;
 
     private String  time1Start;

@@ -15,6 +15,7 @@ public class ConsultantController {
     @Autowired
     private ConsultantService consultantService;
 
+    //공장, 생산시설 분야(Production)/ 수송, 배송분야(Transport) / 임직원, 고객분야(Service)/ 건축, 건물(building), 에너지 효율(dispose)
     @GetMapping("/subjects")
     public List<Consultant> getConsultants(@RequestParam String subjectName) {
         return consultantService.getConsultantsBySubjectName(subjectName);

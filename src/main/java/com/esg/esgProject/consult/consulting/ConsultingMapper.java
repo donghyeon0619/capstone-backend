@@ -4,6 +4,7 @@ import org.apache.ibatis.annotations.Mapper;
 
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Map;
 
 @Mapper
 public interface ConsultingMapper {
@@ -13,4 +14,7 @@ public interface ConsultingMapper {
 
     //ConsultId별로 Consulting GET
     List<Consulting> getConsultingsByConsultantId(Long consultantId);
+
+    //ConsultId별로 Consulting 개수 GET
+    List<Map<String, Object>> getConsultingCount(Long consultantId);
 }

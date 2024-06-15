@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/consulting")
@@ -25,5 +26,11 @@ public class ConsultingController {
     @GetMapping("/{consultantId}")
     public List<Consulting> getConsultingsByConsultantId(@PathVariable Long consultantId) {
         return consultingService.getConsultingsByConsultantId(consultantId);
+    }
+
+    //Consultant ID별로 생성된 Consulting 요청 개수 GET
+    @GetMapping("/countconsulting/{consultantId}")
+    public Map<Long, Integer> getConsultingCount(@PathVariable Long consultantId) {
+        return consultingService.getConsultingCount(consultantId);
     }
 }

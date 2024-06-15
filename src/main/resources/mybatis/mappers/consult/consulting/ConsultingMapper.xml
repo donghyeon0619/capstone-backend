@@ -33,5 +33,13 @@
         WHERE a.consultant_id = #{consultantId}
     </select>
 
+    <select id="getConsultingCount" resultType="java.util.HashMap">
+        SELECT b.company_id, COUNT(*) AS consulting_count
+        FROM consulting a
+                 JOIN consultant b ON a.consultant_id = b.consultant_id
+        WHERE a.consultant_id = #{consultantId}
+        GROUP BY b.company_id
+    </select>
+
 
 </mapper>
