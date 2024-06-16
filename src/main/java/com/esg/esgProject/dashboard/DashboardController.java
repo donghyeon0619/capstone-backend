@@ -85,9 +85,10 @@ public class DashboardController {
 
 
     // 월별 배출량
-    @GetMapping("/monthlyEmissions/{companyId}")
-    public ResponseEntity<List<MonthlyEmissionsDTO>> getMonthlyEmissions(@PathVariable Long companyId) {
-        List<MonthlyEmissionsDTO> monthlyEmissions = dashboardService.getMonthlyEmissions(companyId);
+    @GetMapping("/monthlyEmissions/{companyId}/{year}")
+    public ResponseEntity<List<MonthlyEmissionsDTO>> getMonthlyEmissions(@PathVariable Long companyId, @PathVariable int year) {
+        List<MonthlyEmissionsDTO> monthlyEmissions = dashboardService.getMonthlyEmissions(companyId, year);
         return ResponseEntity.ok(monthlyEmissions);
     }
+
 }

@@ -20,4 +20,10 @@ public class ConsultantController {
     public List<Consultant> getConsultants(@RequestParam String subjectName) {
         return consultantService.getConsultantsBySubjectName(subjectName);
     }
+
+    //모든 컨설턴트
+    @GetMapping("/all")
+    public List<Consultant> getAllConsultant() {
+        return consultantService.getAllConsultant();
+    }
 }

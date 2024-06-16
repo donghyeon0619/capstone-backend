@@ -39,6 +39,16 @@
         LIMIT 5;
     </select>
 
+    <select id="findAllConsultant" resultMap="ConsultantResultMap">
+        SELECT
+            c.consultant_id AS consultantId, c.company_id AS companyId, c.reference, c.consulting_request,
+            comp.company_id AS company_id, comp.company_name, comp.manager_name, comp.manager_phone, comp.image, comp.department,
+            sub.subject_id AS subjectId, sub.subject_name
+        FROM consultant c
+                 JOIN company comp ON c.company_id = comp.company_id
+                 JOIN subject sub ON comp.company_id = sub.company_id
+    </select>
+
     <select id="getConsultantById" resultType="com.esg.esgProject.consult.consultant.Consultant">
         SELECT * FROM consultant WHERE consultant_id = #{consultantId}
     </select>

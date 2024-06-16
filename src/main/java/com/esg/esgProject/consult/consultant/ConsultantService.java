@@ -14,4 +14,8 @@ public class ConsultantService {
         return consultantMapper.findConsultantBySubjectName(subjectName);
     }
 
+    public List<Consultant> getAllConsultant() {
+        return consultantMapper.findAllConsultant();
+    }
+
 }

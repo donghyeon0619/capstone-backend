@@ -136,6 +136,8 @@
                  UNION ALL
                  SELECT reg_date, emissions FROM scope2 WHERE company_id = #{companyId}
              ) AS combined
+        WHERE EXTRACT(YEAR FROM reg_date) = #{year}
         GROUP BY EXTRACT(YEAR FROM reg_date)
     </select>
+
 </mapper>

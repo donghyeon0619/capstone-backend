@@ -46,5 +46,6 @@ public interface DashboardMapper {
     BigDecimal getScope2EmissionsByYear(@Param("companyId") Long companyId, @Param("year") int year);
 
     //월별 배출량
-    List<MonthlyEmissionsDTO> getMonthlyEmissions(@Param("companyId") Long companyId);
+    List<MonthlyEmissionsDTO> getMonthlyEmissions(@Param("companyId") Long companyId, @Param("year") int year);
+
 }

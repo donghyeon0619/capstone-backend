@@ -5,7 +5,26 @@
 
 <mapper namespace="com.esg.esgProject.scope.scope2.Scope2Mapper">
 
-    <select id="findEmissoionsBySourceFuelYear" parameterType="map" resultType="com.esg.esgProject.scope.scope2.Scope2EmissionsDTO">
+    <resultMap id="Scope2EmissionsMap" type="com.esg.esgProject.scope.scope2.Scope2EmissionsDTO">
+        <result property="source" column="source"/>
+        <result property="tariff" column="tariff"/>
+        <result property="contractedPower" column="contracted_power"/>
+        <result property="year" column="year"/>
+        <result property="jan" column="jan"/>
+        <result property="feb" column="feb"/>
+        <result property="mar" column="mar"/>
+        <result property="apr" column="apr"/>
+        <result property="may" column="may"/>
+        <result property="jun" column="jun"/>
+        <result property="jul" column="jul"/>
+        <result property="aug" column="aug"/>
+        <result property="sep" column="sep"/>
+        <result property="oct" column="oct"/>
+        <result property="nov" column="nov"/>
+        <result property="dec" column="dec"/>
+    </resultMap>
+
+    <select id="findEmissoionsBySourceFuelYear" parameterType="map" resultMap="Scope2EmissionsMap">
         SELECT s.source, s.tariff, s.contracted_power, EXTRACT(YEAR FROM s.reg_date) AS year,
         SUM(CASE WHEN EXTRACT(MONTH FROM s.reg_date) = 1 THEN s.emissions ELSE 0 END) AS jan,
         SUM(CASE WHEN EXTRACT(MONTH FROM s.reg_date) = 2 THEN s.emissions ELSE 0 END) AS feb,
@@ -27,6 +46,5 @@
         </if>
         GROUP BY s.source, s.tariff, s.contracted_power, EXTRACT(YEAR FROM s.reg_date)
     </select>
-
 
 </mapper>

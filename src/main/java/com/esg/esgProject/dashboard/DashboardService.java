@@ -80,7 +80,8 @@ public class DashboardService {
     }
 
     // 월별 배출량 조회
-    public List<MonthlyEmissionsDTO> getMonthlyEmissions(Long companyId) {
-        return dashboardMapper.getMonthlyEmissions(companyId);
+    public List<MonthlyEmissionsDTO> getMonthlyEmissions(Long companyId, int year) {
+        return dashboardMapper.getMonthlyEmissions(companyId, year);
     }
+
 }
