@@ -10,8 +10,10 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -73,6 +75,22 @@ public class UserController {
 
         logger.info("ResponseObject: {}", ret); // 응답 데이터를 로그로 출력
         return ret;
+    }
+
+    @GetMapping("/companyId")
+    public ResponseEntity<?> getCompanyIdByUid(@RequestParam("uid") String firebaseUid) {
+        try {
+            Long companyId = userService.getCompanyIdByFirebaseUid(firebaseUid);
+            if (companyId != null) {
+                return ResponseEntity.ok(companyId);
+            } else {
+                return ResponseEntity.notFound().build();
+            }
+        } catch (SQLException e) {
+            return ResponseEntity.internalServerError().body("Database error: " + e.getMessage());
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().body("Internal server error: " + e.getMessage());
+        }
     }
 
 }

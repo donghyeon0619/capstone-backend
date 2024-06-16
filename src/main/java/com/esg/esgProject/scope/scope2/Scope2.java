@@ -11,6 +11,6 @@ public class Scope2 {
     private String source;
     private String tariff;
     private String contractedPower;
-    private DateTime regData;
+    private DateTime regDate;
     private double emissions;
 }

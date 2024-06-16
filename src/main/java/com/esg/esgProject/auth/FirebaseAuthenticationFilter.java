@@ -34,9 +34,10 @@ import java.io.IOException;
         if (token != null && token.startsWith("Bearer ")) {
             token = token.substring(7); // "Bearer " 접두사 제거
             logger.info("Received Firebase ID token: {}", token);
-
             try {
+                logger.info("Validating Firebase ID...");
                 FirebaseToken decodedToken = FirebaseAuth.getInstance().verifyIdToken(token);
+                logger.info("dwqdwqdwq");
                 httpRequest.setAttribute("firebaseUserId", decodedToken.getUid());
                 httpRequest.setAttribute("firebaseUserEmail", decodedToken.getEmail());
                 chain.doFilter(request, response);

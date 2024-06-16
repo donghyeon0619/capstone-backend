@@ -70,7 +70,7 @@
                source,
                tariff,
                contracted_power AS contractedPower,
-               reg_data AS regData,
+               reg_date AS regDate,
                emissions
         FROM scope2
         WHERE company_id = #{companyId}
@@ -113,7 +113,7 @@
         SELECT ROUND(SUM(emissions), 1)
         FROM scope2
         WHERE company_id = #{companyId}
-          AND EXTRACT(YEAR FROM reg_data) = #{year}
+          AND EXTRACT(YEAR FROM reg_date) = #{year}
     </select>
 
     <select id="getMonthlyEmissions" resultType="com.esg.esgProject.dashboard.MonthlyEmissionsDTO">
@@ -134,7 +134,7 @@
         FROM (
                  SELECT reg_date, emissions FROM scope1 WHERE company_id = #{companyId}
                  UNION ALL
-                 SELECT reg_data AS reg_date, emissions FROM scope2 WHERE company_id = #{companyId}
+                 SELECT reg_date, emissions FROM scope2 WHERE company_id = #{companyId}
              ) AS combined
         GROUP BY EXTRACT(YEAR FROM reg_date)
     </select>
