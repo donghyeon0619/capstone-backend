@@ -41,3 +41,6 @@ out/
 /src/main/resources/application.properties
 =======
 >>>>>>> 3eba1463feae6fa0aea837cc7c666c9775586acd
+
+### AccountKey
+/src/main/resources/serviceAccountKey.json
